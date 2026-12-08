@@ -23,3 +23,22 @@ Today I wanted to admit that I haven't learned at least module0 fully till today
 - did 5 python calculations in deep-ml learning path(matrices + vectors) 
 
 ---
+
+# 07.12.2026 
+
+Pretty huge gap huh? The good thing: all 2 weeks I was busy doing the actual work at my job. There were almost no time to even open this page, but now everything's good, I'm ready to continue from the place where I was stuck.
+
+## 24.11 - 05.11: what was done
+- wrote the Script to extract real-time GPS coordinates info of each bus with its unique number plate, the route of each from the web almatybus.guidejet.kz which takes **10 sec** per one борт
+- Engineered a secondary data pipeline to ingest, clean, and standardize external datasets, making them fully compatible for merging(ETL)
+- polished the final pipeline **parsing -> cleaning -> constructing final report**  
+
+## Summary 07.12.2026 :
+- helped out the team with scraping additional buses
+- wrote the first step for ***Build**: demand surface from real trips*
+- found out the MAE, RMSE, R<sup>2</sup> for the transport model of 2024daytime -Almaty
+
+---
+
+# 08.12.2026
+-
