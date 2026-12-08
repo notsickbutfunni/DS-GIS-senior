@@ -4,7 +4,6 @@ Decisions worth retelling in interviews. Write each one down while it's fresh, t
 
 ## Template
 
-### <Short title>
 - **Module:**
 - **Context:** what problem, what constraint (latency, data, cost)
 - **Options considered:**
@@ -15,7 +14,9 @@ Decisions worth retelling in interviews. Write each one down while it's fresh, t
 ---
 
 ### Two stores, two Earths: the 2 km parity check
-- **Module:** 0
+
+# **Module:** 0
+
 - **Context:** The same Overture places for Almaty live in PostGIS and OpenSearch. "Restaurants within 2 km of X" must return the same set from both, or ranking features built on one store won't match what the other serves.
 - **Options considered:** (a) Accept the PostGIS spheroid default and allow boundary flips. (b) Run PostGIS on the sphere (`use_spheroid => false`) so both stores agree exactly. (c) Compare with a tolerance band around the radius.
 - **Chosen and why:** Kept the spheroid as the reference and made the test explain each flip instead of hiding it. 17 of 10,533 pairs differed, all within 4.6 m of 2 km, and with PostGIS on the sphere there were 0 mismatches ([numbers.md](numbers.md), 2026-11-02). The pattern matches the geometry: at 43°N the spheroid gives −1.8 m north–south and +5.4 m east–west on a 2 km distance compared with the sphere.
