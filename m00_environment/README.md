@@ -2,7 +2,6 @@
 
 **Status:** ✅ Done (5/5), finished 2026-10-30
 **Deliverable:** Docker stack + PostGIS/OpenSearch parity check
-**Plan:** [docs/roadmap.md](../docs/roadmap.md)
 
 ## Goal
 To set the env and understanding the introduction for next journey. 
@@ -41,7 +40,7 @@ All 5 containers `healthy` after `docker compose up -d`. Memory from `docker sta
 | MinIO | `cgr.dev/chainguard/minio` | 9000 / 9001 | `mc ready local` | console up on :9001 | 68.8 MiB | 0.9% |
 | **Total** | | | | | **2.86 GiB** | **37.1%** |
 
-OpenSearch takes 84% of the stack's memory, almost all of it the 2 GB JVM heap (`-Xms2g -Xmx2g`). Watch it when the 500K-POI index arrives in Module 2.
+OpenSearch takes 84% of the stack's memory, almost all of it the 2 GB JVM heap (`-Xms2g -Xmx2g`). Watch it when the index grows.
 
 ### PostGIS ↔ OpenSearch parity check (day 5)
 
@@ -73,8 +72,8 @@ Full list: `data/processed/parity_mismatches.csv` (gitignored). Rerun with `uv r
 Worth keeping? Copy to [stories.md](../stories.md).
 
 - **Which Earth model counts as the truth for a radius filter.** A few metres at the 2 km edge never matter to a user, but they do break a test that expects two stores to agree. Options: accept the spheroid default and tolerate boundary flips; switch PostGIS to the sphere so both stores agree exactly; or compare with a small tolerance band. I kept the spheroid as the reference (it is the more accurate one) and made the test prove the cause instead: same sets on the sphere, and every flip within 10 m of the boundary. Written up in [stories.md](../stories.md).
-- **OpenSearch latency.** 9 ms on the server vs 56 ms at the client: most of the cost is the round trip, not the geo filter. Module 1's latency benchmark should report both.
+- **OpenSearch latency.** 9 ms on the server vs 56 ms at the client: most of the cost is the round trip, not the geo filter. A latency benchmark should report both.
 
 ## What I'd do next
-- Module 1 builds on this sandbox: H3/S2/geohash, the nearest-driver benchmark and `city_cells`.
+- The same OpenSearch index is the start of the Almaty place search (m04).
 - Load Cairo the same way and rerun the parity check. At 30°N the spheroid offsets differ, so the mismatch pattern should shift. (`make data` writes to `data/raw/places.parquet`, so give Cairo its own output file first.)

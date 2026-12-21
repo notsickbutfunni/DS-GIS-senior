@@ -9,9 +9,10 @@ import requests
 base_url = "https://data.cityofnewyork.us/resource/2yzn-sicd.csv"
 
 # the Jan 6 till an 12
-hours = pd.date_range("2015-01-06", "2015-01-12", freq="h", inclusive="left")
+hours = pd.date_range("2015-01-06", "2015-01-13", freq="h", inclusive="left")
 
-out_dir = Path("../../data/raw/nyc_taxi")
+repo_root = Path(__file__).resolve().parents[2]
+out_dir = repo_root / "data" / "raw" / "nyc_taxi"
 out_dir.mkdir(parents=True, exist_ok=True)
 
 key_id = os.environ["SOCRATA_APP_ID"].strip()

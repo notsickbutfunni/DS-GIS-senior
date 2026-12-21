@@ -18,31 +18,31 @@ What happens when someone types "мега" in a ride app:
 
 ## Sorting the requirements
 
-The three headline decisions from the roadmap intro, then the core requirement behind each of Modules 1–8.
+Three headline decisions (H1–H3), then eight core requirements (1–8).
 
-| # | Requirement | World | Module |
-| :--- | :--- | :--- | :--- |
-| H1 | Turn ~200M noisy ride sessions into unbiased ranking labels | Ranking | 5 |
-| H2 | Keep query understanding under a 50 ms keystroke budget | Query | 3–4 |
-| H3 | Decide per query: trust our own index or fall back to Google/HERE | **Ranking + Index** | 7–8 |
-| 1 | Find nearby places/drivers fast: spatial index (H3, BallTree) vs. a real routing call | Index | 1 |
-| 2 | Cross-script analyzers and BM25 + distance-decay retrieval in OpenSearch | **Index + Ranking** | 2 |
-| 3 | Clean typos, transliterate between scripts, parse addresses and landmarks | **Query + Index** | 3 |
-| 4 | Distil LLM labels into a fast intent classifier (fastText / MiniLM / GBM) | Query | 4 |
-| 5 | Correct position bias in click logs (IPS) to get trustworthy labels | Ranking | 5 |
-| 6 | Two-stage retrieval-then-rank with GBDT learning to rank | Ranking | 6 |
-| 7 | Offline replay harness and segmented error analysis | Cross-cutting (all three) | 7 |
-| 8 | Switchback / geo-cluster A/B tests and the fallback confidence model | Ranking (+ Index for fallback) | 8 |
+| # | Requirement | World |
+| :--- | :--- | :--- |
+| H1 | Turn ~200M noisy ride sessions into unbiased ranking labels | Ranking |
+| H2 | Keep query understanding under a 50 ms keystroke budget | Query |
+| H3 | Decide per query: trust our own index or fall back to Google/HERE | **Ranking + Index** |
+| 1 | Find nearby places/drivers fast: spatial index (H3, BallTree) vs. a real routing call | Index |
+| 2 | Cross-script analyzers and BM25 + distance-decay retrieval in OpenSearch | **Index + Ranking** |
+| 3 | Clean typos, transliterate between scripts, parse addresses and landmarks | **Query + Index** |
+| 4 | Distil LLM labels into a fast intent classifier (fastText / MiniLM / GBM) | Query |
+| 5 | Correct position bias in click logs (IPS) to get trustworthy labels | Ranking |
+| 6 | Two-stage retrieval-then-rank with GBDT learning to rank | Ranking |
+| 7 | Offline replay harness and segmented error analysis | Cross-cutting (all three) |
+| 8 | Switchback / geo-cluster A/B tests and the fallback confidence model | Ranking (+ Index for fallback) |
 
 ## Rows that span two worlds
 
 - **H3, the fallback gate.** The decision is made after ranking, so it lives in the ranking world. But what it is really judging is whether our index has the right place at all, so it is also an index-world question. A low-confidence answer usually means missing or wrong data, not a bad ranker.
-- **Module 2, retrieval.** BM25 + distance decay is already a first, rough ranking. And retrieval decides what the ranker can ever see: a place that isn't retrieved can't be ranked first.
-- **Module 3, cross-script matching.** The same normalisation (lowercasing, transliteration, Kazakh/Russian letter variants) must run both when places are indexed and when the query arrives. If the two sides normalise differently, nothing matches.
-- **Module 7, evaluation.** It measures all three worlds. Each failure it finds is traced back to the world (and module) that caused it.
+- **Row 2, retrieval.** BM25 + distance decay is already a first, rough ranking. And retrieval decides what the ranker can ever see: a place that isn't retrieved can't be ranked first.
+- **Row 3, cross-script matching.** The same normalisation (lowercasing, transliteration, Kazakh/Russian letter variants) must run both when places are indexed and when the query arrives. If the two sides normalise differently, nothing matches.
+- **Row 7, evaluation.** It measures all three worlds. Each failure it finds is traced back to the world that caused it.
 
 ## What this shows
 
-- **Ranking** appears in 7 of 11 rows (counting the evaluation row). That is where most of the job lives, which matches the roadmap's advice not to rush Modules 5–9.
-- **Index** is the foundation (Modules 1–2), but it keeps coming back through the fallback gate and data quality.
+- **Ranking** appears in 7 of 11 rows (counting the evaluation row). That is where most of the job lives.
+- **Index** is the foundation (rows 1–2), but it keeps coming back through the fallback gate and data quality.
 - **Query** is narrow but has the hardest constraint: latency.

@@ -1,1 +1,1 @@
-"""Shared code for the Geo Search roadmap modules."""
+"""Code shared between the project folders."""

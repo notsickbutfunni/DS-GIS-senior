@@ -1,7 +1,7 @@
 [project]
 name = "geosearch"
 version = "0.1.0"
-description = "Geospatial DS roadmap (GeoAI / computer vision): shared code and module projects"
+description = "Geospatial data science projects: spatial indexing, travel time, place search"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
@@ -10,6 +10,7 @@ dependencies = [
     "geopandas",
     "h3>=4",
     "lightgbm>=4.7.0",
+    "matplotlib>=3.11.2",
     "numpy",
     "opensearch-py",
     "osmnx",
